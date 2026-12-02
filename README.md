@@ -251,11 +251,12 @@ Quoted phrases survive as phrases.
 
 ## The look
 
-"If Apple made a Bible app": parchment `#FAF7F1` underneath, near-navy ink `#1C2434`
-on it, sage `#4A5A42` for the accent, white cards, and dark chrome -- the tab bar, the
+"If Apple made a Bible app", in the colours of moon haze: pale moonlit cream `#F3EFE7`
+underneath, deep navy ink `#232836` on it, slate `#3A404E` for the accent, warm and
+cool greys between, and dark chrome -- the tab bar, the
 Original sheet, a study thread's card -- used deliberately inside the light theme
 rather than as a separate mode. The system's own dark mode reuses that same
-near-black-and-sage vocabulary for the whole shell. Newsreader sets headings and
+navy-and-cream vocabulary for the whole shell. Newsreader sets headings and
 scripture (Source Serif 4 stands behind it for the Greek subset it doesn't carry);
 the system sans (SF Pro on a Mac, its equivalent elsewhere) does the chrome. A
 reference that names what's on screen — the verse of the day, the head of a sheet,

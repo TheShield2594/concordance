@@ -101,9 +101,12 @@ verse text.
 
 ## Design system
 
-Tokens live at the top of `web/src/styles.css`, shadcn-style names: `--background`
-parchment `#faf7f1`, `--foreground` near-navy `#1c2434`, `--card` white, `--primary`
-sage `#4a5a42`, `--card-soft` `#f3eee4`, `--destructive` `#c0392b`. Three blocks
+Tokens live at the top of `web/src/styles.css`, shadcn-style names, drawn from the
+"Moon haze" gradient (navy `#232836`, slate `#3a404e`, cool grey `#747883`, warm grey
+`#a19d98`, moon cream `#e2d8c7`): `--background` pale cream `#f3efe7`, `--foreground`
+navy `#232836`, `--card` `#fcfbf8`, `--primary` slate `#3a404e`, `--card-soft`
+`#e9e2d5`, `--destructive` `#c0392b`. The gradient itself is `--gradient-moon-haze`;
+the Today hero wears `--haze`, a washed-out version with a few percent of grain. Three blocks
 mirror that set: `.dark` (the system's dark mode), `.night` (see below), and the
 `--dark-surface` family for dark chrome used deliberately inside the light theme —
 the tab bar, the Original sheet, study-thread cards. Every colour has to work in all
@@ -111,9 +114,9 @@ of them, which is why everything goes through the variables. Don't hardcode hex.
 
 Newsreader for headings and scripture (Source Serif 4 bundled behind it), the system
 sans for UI text, and the platform monospace for references — that one is a font
-stack, not a download, because every target device already has one. Sage misses
-4.5:1 as small text on parchment at the mockup's `#7c9082`, which is why `--primary`
-is the darker `#4a5a42` and the lighter `--primary-light` is for fills only.
+stack, not a download, because every target device already has one. The cool grey
+`#747883` misses 4.5:1 as small text on the cream (~3.9:1), which is why `--primary`
+is the slate `#3a404e` and the grey is `--primary-light`, for fills only.
 
 A reference that names what is on screen renders through the `Reference` component:
 dark badge, light monospace, identical everywhere — its own `--stamp` tokens keep it
@@ -128,8 +131,8 @@ Greek; pointed Hebrew needs Noto Serif Hebrew, which is why it is imported separ
 day, auto or night; `App.jsx` puts `night` on `<html>` while the Read tab is open and
 takes it off on the way out, and reasserts the choice when the system preference moves
 under it (the inline script in `index.html` keeps writing `dark` on every change).
-`.night` is not `.dark` reused: scripture sits at ~11.9:1 rather than ~15:1, because
-light serif at maximum contrast on near-black blooms, and the bloom is what makes a
+`.night` is not `.dark` reused: scripture sits at ~11.6:1 rather than ~13:1, because
+light serif at maximum contrast on deep navy blooms, and the bloom is what makes a
 long passage tiring. Anything new that reads for minutes rather than seconds belongs
 inside that palette; anything that has to stay findable in it still clears 4.5:1.
 

@@ -29,7 +29,7 @@ export default function App() {
   const meta = useAsync(() => api.meta(), [])
 
   // The reader is the only screen that gets its own palette, and it gets the
-  // whole shell with it: a parchment tab bar under a dark reading column looks
+  // whole shell with it: a light tab bar under a dark reading column looks
   // like a bug. `night` carries a full token set of its own, so nothing here
   // ever leaves both classes on at once -- and because the inline script in
   // index.html keeps writing `dark` on every system change, this reasserts the
