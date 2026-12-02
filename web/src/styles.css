@@ -1,72 +1,74 @@
 /* Concordance design system -- "if Apple made a Bible app."
-   Warm parchment shell, near-navy ink, sage accent -- scripture is the only
-   thing at full contrast, chrome and labels sit a step back, and depth
-   (original languages, cross-references, threads) waits behind a tap rather
-   than crowding the page. Dark chrome (the tab bar, the Original sheet,
-   study-thread cards) is deliberate inside the light theme, not a mode; the
-   system's own dark mode reuses that same near-black-and-sage vocabulary for
-   the whole shell. The `dark` class on <html> is kept in step with the
-   system preference by a small script in index.html. */
+   Moon haze: a pale moonlit-cream shell, deep navy ink, slate accent, and the
+   warm and cool greys of the gradient between them (#232836 navy, #3a404e
+   slate, #747883 cool grey, #a19d98 warm grey, #e2d8c7 moon cream).
+   Scripture is the only thing at full contrast, chrome and labels sit a step
+   back, and depth (original languages, cross-references, threads) waits
+   behind a tap rather than crowding the page. Dark chrome (the tab bar, the
+   Original sheet, study-thread cards) is deliberate inside the light theme,
+   not a mode; the system's own dark mode reuses that same navy-and-cream
+   vocabulary for the whole shell. The `dark` class on <html> is kept in step
+   with the system preference by a small script in index.html. */
 
 :root {
-  --background: #faf7f1;
-  --foreground: #1c2434;
-  --foreground-soft: #5a6376; /* body copy that isn't scripture: descriptions, subtitles */
-  --foreground-mid: #3a4356; /* a step darker than soft, a step lighter than foreground */
-  --muted-foreground: #6e6857; /* labels, timestamps, chrome captions */
+  --background: #f3efe7;
+  --foreground: #232836;
+  --foreground-soft: #555a66; /* body copy that isn't scripture: descriptions, subtitles */
+  --foreground-mid: #3a404e; /* a step darker than soft, a step lighter than foreground */
+  --muted-foreground: #66625b; /* labels, timestamps, chrome captions */
   /* The small superscript beside a verse -- the only way to locate one in
      the reading column, so it has to clear 4.5:1 on the page background
      even though it reads visually as a step lighter than body text
      (#a8a296 only manages ~2.4:1). */
-  --verse-number: #767059;
+  --verse-number: #64605a;
 
-  --card: #ffffff;
-  --card-foreground: #1c2434;
-  --card-soft: #f3eee4; /* filled panels: hero cards, chip blocks */
-  --popover: #ffffff;
-  --popover-foreground: #1c2434;
+  --card: #fcfbf8;
+  --card-foreground: #232836;
+  --card-soft: #e9e2d5; /* filled panels: hero cards, chip blocks */
+  --popover: #fcfbf8;
+  --popover-foreground: #232836;
 
-  --primary: #4a5a42; /* sage, on light surfaces */
-  --primary-foreground: #f3eee4;
-  --primary-light: #7c8f6f; /* softer fill: progress, dots, underlines */
-  --primary-underline: #a9bc9c;
-  --highlight: #e6ebdd; /* the wash behind a highlighted or matched verse */
+  --primary: #3a404e; /* slate, on light surfaces */
+  --primary-foreground: #f3efe7;
+  --primary-light: #747883; /* softer fill: progress, dots, underlines */
+  --primary-underline: #a19d98;
+  --highlight: #e6dccb; /* the wash behind a highlighted or matched verse */
   --highlight-edge: color-mix(in srgb, var(--primary) 55%, transparent);
 
   --border: color-mix(in srgb, var(--foreground) 9%, transparent);
-  --input: #ffffff;
-  --ring: #4a5a42;
-  --chip-bg: #ede7da;
+  --input: #fcfbf8;
+  --ring: #3a404e;
+  --chip-bg: #e7e1d6;
   --destructive: #c0392b;
   --destructive-foreground: #ffffff;
 
   /* The reference stamp: dark badge, light monospace. It is the signature
      element, so it carries its own tokens rather than following --card --
      it stays a dark badge in every theme, night reading included. */
-  --stamp: #22262b;
-  --stamp-foreground: #f3eee4;
-  --stamp-muted: #a8a294;
-  --stamp-rule: rgba(243, 238, 228, 0.2);
+  --stamp: #232836;
+  --stamp-foreground: #e2d8c7;
+  --stamp-muted: #a19d98;
+  --stamp-rule: rgba(226, 216, 199, 0.2);
 
   /* Dark chrome, used deliberately inside the light theme: the tab bar, the
      Original sheet, study-thread cards. */
-  --dark-surface: #22262b;
-  --dark-surface-foreground: #f3eee4;
-  --dark-surface-muted: #9a9486;
-  --dark-surface-soft: #c8c2b4;
-  --dark-primary: #8fa382; /* sage, on the dark surface */
-  --dark-border: rgba(243, 238, 228, 0.09);
+  --dark-surface: #232836;
+  --dark-surface-foreground: #ece5d8;
+  --dark-surface-muted: #a19d98;
+  --dark-surface-soft: #cfc6b6;
+  --dark-primary: #e2d8c7; /* moon cream, on the dark surface */
+  --dark-border: rgba(236, 229, 216, 0.1);
 
   /* Desktop-only chrome: the window frame, sidebar and toolbar of the Mac
      three-column layout. */
-  --desktop-frame: #d6d1c6;
-  --desktop-titlebar: #efeae0;
-  --desktop-sidebar: #f1ece2;
+  --desktop-frame: #d3cfc8;
+  --desktop-titlebar: #ece7de;
+  --desktop-sidebar: #efeae1;
   --desktop-sidebar-active: var(--dark-surface);
   --desktop-sidebar-active-foreground: var(--dark-surface-foreground);
-  --desktop-sidebar-hover: #e1dacb;
-  --desktop-searchbar: #e3ddd1;
-  --desktop-pill: #e7e0d2;
+  --desktop-sidebar-hover: #e0d9cc;
+  --desktop-searchbar: #e2dcd1;
+  --desktop-pill: #e5dfd4;
 
   --font-serif: 'Newsreader Variable', 'Source Serif 4 Variable', Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue',
@@ -77,68 +79,99 @@
   --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
 
   --tab-h: 4.5rem;
-  --shadow-color: #1c2434;
+  --shadow-color: #232836;
   --shadow-card: 0 1px 2px 0 color-mix(in srgb, var(--shadow-color) 6%, transparent);
   --shadow-float: 0 20px 40px -14px color-mix(in srgb, var(--shadow-color) 45%, transparent);
   --radius-sm: 0.4rem;
   --radius: 0.9rem;
   --radius-lg: 1.25rem;
+
+  /* The palette's namesake: navy through slate and warm grey to a band of
+     moonlit cream and back down. Full strength is for accents only; the Today
+     hero uses --haze, the same stops washed out far enough to set type on. */
+  --gradient-moon-haze: linear-gradient(
+    180deg,
+    #3a404e 0%,
+    #a19d98 25%,
+    #e2d8c7 50%,
+    #747883 75%,
+    #232836 100%
+  );
+  --haze: linear-gradient(
+    180deg,
+    color-mix(in srgb, #a19d98 22%, var(--card-soft)) 0%,
+    var(--card-soft) 30%,
+    color-mix(in srgb, #e2d8c7 60%, var(--background)) 50%,
+    var(--card-soft) 70%,
+    color-mix(in srgb, #747883 22%, var(--card-soft)) 100%
+  );
+  /* Film grain at a few percent, inline so nothing is fetched. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Toggled by the `dark` class on <html>, kept in step with the system
    preference by the inline script in index.html. */
 .dark {
-  --background: #161512;
-  --foreground: #f3eee4;
-  --foreground-soft: #c8c2b4;
-  --foreground-mid: #d8d3c7;
-  --muted-foreground: #9a9486;
-  --verse-number: #857f74;
+  --background: #1a1e29;
+  --foreground: #ece5d8;
+  --foreground-soft: #c4bdb1;
+  --foreground-mid: #d8d1c4;
+  --muted-foreground: #a19d98;
+  --verse-number: #8f8c89;
 
-  --card: #22262b;
-  --card-foreground: #f3eee4;
-  --card-soft: #262b26;
-  --popover: #22262b;
-  --popover-foreground: #f3eee4;
+  --card: #232836;
+  --card-foreground: #ece5d8;
+  --card-soft: #282e3d;
+  --popover: #232836;
+  --popover-foreground: #ece5d8;
 
-  --primary: #8fa382;
-  --primary-foreground: #161512;
-  --primary-light: #7c8f6f;
-  --primary-underline: #5a684a;
-  --highlight: rgba(143, 163, 130, 0.16);
+  --primary: #e2d8c7;
+  --primary-foreground: #1a1e29;
+  --primary-light: #a19d98;
+  --primary-underline: #5d616c;
+  --highlight: rgba(226, 216, 199, 0.12);
   --highlight-edge: color-mix(in srgb, var(--primary) 55%, transparent);
 
-  --border: rgba(243, 238, 228, 0.1);
-  --input: #22262b;
-  --ring: #8fa382;
-  --chip-bg: #2a2f28;
+  --border: rgba(236, 229, 216, 0.1);
+  --input: #232836;
+  --ring: #e2d8c7;
+  --chip-bg: #2c3242;
   --destructive: #e0685e;
-  --destructive-foreground: #161512;
+  --destructive-foreground: #1a1e29;
 
   /* Still a badge on a dark page: a step darker than the background, the way
      it is a step darker than parchment in the light theme. */
-  --stamp: #0b0a09;
-  --stamp-foreground: #f3eee4;
-  --stamp-muted: #9a9486;
-  --stamp-rule: rgba(243, 238, 228, 0.18);
+  --stamp: #11141c;
+  --stamp-foreground: #e2d8c7;
+  --stamp-muted: #a19d98;
+  --stamp-rule: rgba(226, 216, 199, 0.18);
 
-  --dark-surface: #0e0d0b;
-  --dark-surface-foreground: #f3eee4;
-  --dark-surface-muted: #9a9486;
-  --dark-surface-soft: #c8c2b4;
-  --dark-primary: #8fa382;
-  --dark-border: rgba(243, 238, 228, 0.09);
+  --dark-surface: #12151d;
+  --dark-surface-foreground: #ece5d8;
+  --dark-surface-muted: #a19d98;
+  --dark-surface-soft: #c4bdb1;
+  --dark-primary: #e2d8c7;
+  --dark-border: rgba(236, 229, 216, 0.09);
 
-  --desktop-frame: #0e0d0b;
-  --desktop-titlebar: #1a1a17;
-  --desktop-sidebar: #1c1b18;
-  --desktop-sidebar-active: #2a2f28;
-  --desktop-sidebar-active-foreground: #f3eee4;
-  --desktop-sidebar-hover: #262620;
-  --desktop-searchbar: #262620;
-  --desktop-pill: #262620;
+  --desktop-frame: #12151d;
+  --desktop-titlebar: #1d2230;
+  --desktop-sidebar: #1e2331;
+  --desktop-sidebar-active: #2c3242;
+  --desktop-sidebar-active-foreground: #ece5d8;
+  --desktop-sidebar-hover: #262b39;
+  --desktop-searchbar: #262b39;
+  --desktop-pill: #262b39;
 
   --shadow-color: #000000;
+
+  --haze: linear-gradient(
+    180deg,
+    color-mix(in srgb, #747883 10%, var(--card-soft)) 0%,
+    var(--card-soft) 35%,
+    color-mix(in srgb, #e2d8c7 7%, var(--card-soft)) 50%,
+    var(--card-soft) 65%,
+    color-mix(in srgb, #0b0d13 30%, var(--card-soft)) 100%
+  );
 }
 
 /* Night reading. Not the app's dark theme applied to the reader -- a separate
@@ -151,56 +184,67 @@
    near-black blooms at maximum contrast, and the bloom is what makes long
    passages tiring to read. Everything else steps down from there, and the two
    things that have to stay findable -- the verse number and chrome captions --
-   still clear 4.5:1 (4.88:1). Warm, not blue: this is a lamp, not a screen. */
+   still clear 4.5:1 (5.04:1). Moonlight: the page is the navy end of the
+   haze, a shade deeper than the dark theme, but the ink stays a warm cream so
+   a long passage reads by lamplight rather than by screen glow. */
 .night {
-  --background: #14130f;
-  --foreground: #d6cebd;
-  --foreground-soft: #a49b89;
-  --foreground-mid: #bdb4a2;
-  --muted-foreground: #8a8272;
-  --verse-number: #8a8272;
+  --background: #161922;
+  --foreground: #dad1c0;
+  --foreground-soft: #a29c92;
+  --foreground-mid: #bbb3a5;
+  --muted-foreground: #8c8984;
+  --verse-number: #8c8984;
 
-  --card: #1c1a15;
-  --card-foreground: #d6cebd;
-  --card-soft: #1f1d17;
-  --popover: #1c1a15;
-  --popover-foreground: #d6cebd;
+  --card: #1d212c;
+  --card-foreground: #dad1c0;
+  --card-soft: #1f2330;
+  --popover: #1d212c;
+  --popover-foreground: #dad1c0;
 
-  --primary: #9db08f;
-  --primary-foreground: #14130f;
-  --primary-light: #8b9d7f;
-  --primary-underline: #5f6d52;
-  --highlight: rgba(157, 176, 143, 0.15);
+  --primary: #cdc2ae;
+  --primary-foreground: #161922;
+  --primary-light: #a19d98;
+  --primary-underline: #5a5e6a;
+  --highlight: rgba(205, 194, 174, 0.12);
 
-  --border: rgba(214, 206, 189, 0.1);
-  --input: #1c1a15;
-  --ring: #9db08f;
-  --chip-bg: #232119;
+  --border: rgba(212, 203, 186, 0.1);
+  --input: #1d212c;
+  --ring: #cdc2ae;
+  --chip-bg: #242936;
   --destructive: #e0685e;
-  --destructive-foreground: #14130f;
+  --destructive-foreground: #161922;
 
-  --dark-surface: #0c0b08;
-  --dark-surface-foreground: #d6cebd;
-  --dark-surface-muted: #8a8272;
-  --dark-surface-soft: #a49b89;
-  --dark-primary: #9db08f;
-  --dark-border: rgba(214, 206, 189, 0.09);
+  --dark-surface: #0f1118;
+  --dark-surface-foreground: #d4cbba;
+  --dark-surface-muted: #8c8984;
+  --dark-surface-soft: #a29c92;
+  --dark-primary: #cdc2ae;
+  --dark-border: rgba(212, 203, 186, 0.09);
 
-  --stamp: #0c0b08;
-  --stamp-foreground: #d6cebd;
-  --stamp-muted: #8a8272;
-  --stamp-rule: rgba(214, 206, 189, 0.18);
+  --stamp: #0f1118;
+  --stamp-foreground: #d4cbba;
+  --stamp-muted: #8c8984;
+  --stamp-rule: rgba(212, 203, 186, 0.18);
 
-  --desktop-frame: #0c0b08;
-  --desktop-titlebar: #191712;
-  --desktop-sidebar: #1a1813;
-  --desktop-sidebar-active: #232119;
-  --desktop-sidebar-active-foreground: #d6cebd;
-  --desktop-sidebar-hover: #232119;
-  --desktop-searchbar: #232119;
-  --desktop-pill: #232119;
+  --desktop-frame: #0f1118;
+  --desktop-titlebar: #1b1f29;
+  --desktop-sidebar: #1c202a;
+  --desktop-sidebar-active: #242936;
+  --desktop-sidebar-active-foreground: #d4cbba;
+  --desktop-sidebar-hover: #242936;
+  --desktop-searchbar: #242936;
+  --desktop-pill: #242936;
 
   --shadow-color: #000000;
+
+  --haze: linear-gradient(
+    180deg,
+    color-mix(in srgb, #747883 10%, var(--card-soft)) 0%,
+    var(--card-soft) 35%,
+    color-mix(in srgb, #e2d8c7 7%, var(--card-soft)) 50%,
+    var(--card-soft) 65%,
+    color-mix(in srgb, #0b0d13 30%, var(--card-soft)) 100%
+  );
 }
 
 * {
@@ -367,10 +411,10 @@ button.ref-stamp:hover {
    corner, so it still reads as the one element it is. */
 .sheet--dark,
 .panel--dark {
-  --stamp: rgba(243, 238, 228, 0.1);
+  --stamp: rgba(236, 229, 216, 0.1);
   --stamp-foreground: var(--dark-surface-foreground);
   --stamp-muted: var(--dark-surface-muted);
-  --stamp-rule: rgba(243, 238, 228, 0.2);
+  --stamp-rule: rgba(236, 229, 216, 0.2);
 }
 
 /* A stamp needs more room beneath it than a line of small caps does. */
@@ -1013,7 +1057,7 @@ button.ref-stamp:hover {
 }
 
 .sheet--dark .sheet__close {
-  background: rgba(243, 238, 228, 0.1);
+  background: rgba(236, 229, 216, 0.1);
   color: var(--dark-surface-foreground);
 }
 
@@ -1211,8 +1255,8 @@ button.ref-stamp:hover {
   --orig-muted: var(--dark-surface-muted);
   --orig-soft: var(--dark-surface-soft);
   --orig-border: var(--dark-border);
-  --orig-detail-bg: rgba(243, 238, 228, 0.07);
-  --orig-histogram-bar: rgba(143, 163, 130, 0.5);
+  --orig-detail-bg: rgba(236, 229, 216, 0.07);
+  --orig-histogram-bar: rgba(226, 216, 199, 0.4);
 
   display: flex;
   flex-direction: column;
@@ -1349,7 +1393,7 @@ button.ref-stamp:hover {
 
 .histogram__bar {
   flex: 1;
-  background: var(--orig-histogram-bar, rgba(143, 163, 130, 0.5));
+  background: var(--orig-histogram-bar, rgba(226, 216, 199, 0.4));
   border-radius: 2px;
   min-height: 3px;
 }
@@ -1467,12 +1511,27 @@ button.ref-stamp:hover {
    centred and given air, and everything else on the card is subordinate to it
    -- ornament and eyebrow above, stamp and actions below a hairline. */
 .today-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--haze);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 0.9rem;
   padding: 2.4rem 1.5rem 1.4rem;
+}
+
+.today-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--grain);
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
 .today-hero__ornament {
