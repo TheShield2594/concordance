@@ -411,10 +411,10 @@ button.ref-stamp:hover {
    corner, so it still reads as the one element it is. */
 .sheet--dark,
 .panel--dark {
-  --stamp: rgba(236, 229, 216, 0.1);
+  --stamp: color-mix(in srgb, var(--dark-surface-foreground) 10%, transparent);
   --stamp-foreground: var(--dark-surface-foreground);
   --stamp-muted: var(--dark-surface-muted);
-  --stamp-rule: rgba(236, 229, 216, 0.2);
+  --stamp-rule: color-mix(in srgb, var(--dark-surface-foreground) 20%, transparent);
 }
 
 /* A stamp needs more room beneath it than a line of small caps does. */
@@ -1057,7 +1057,7 @@ button.ref-stamp:hover {
 }
 
 .sheet--dark .sheet__close {
-  background: rgba(236, 229, 216, 0.1);
+  background: color-mix(in srgb, var(--dark-surface-foreground) 10%, transparent);
   color: var(--dark-surface-foreground);
 }
 
@@ -1255,8 +1255,8 @@ button.ref-stamp:hover {
   --orig-muted: var(--dark-surface-muted);
   --orig-soft: var(--dark-surface-soft);
   --orig-border: var(--dark-border);
-  --orig-detail-bg: rgba(236, 229, 216, 0.07);
-  --orig-histogram-bar: rgba(226, 216, 199, 0.4);
+  --orig-detail-bg: color-mix(in srgb, var(--dark-surface-foreground) 7%, transparent);
+  --orig-histogram-bar: color-mix(in srgb, var(--dark-primary) 40%, transparent);
 
   display: flex;
   flex-direction: column;
@@ -1393,7 +1393,7 @@ button.ref-stamp:hover {
 
 .histogram__bar {
   flex: 1;
-  background: var(--orig-histogram-bar, rgba(226, 216, 199, 0.4));
+  background: var(--orig-histogram-bar, color-mix(in srgb, var(--dark-primary) 40%, transparent));
   border-radius: 2px;
   min-height: 3px;
 }
